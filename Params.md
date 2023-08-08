@@ -23,6 +23,7 @@ Params::input( $id, $default = false, $filter = FILTER_DEFAULT, $flag = [] )
 
 ### Filters 
 The [Types of filters](https://www.php.net/manual/en/filter.filters.php) manual page lists the available filters.
+
 If omitted, FILTER_DEFAULT will be used, which is equivalent to [FILTER_UNSAFE_RAW](https://www.php.net/manual/en/filter.filters.sanitize.php). This will result in no filtering taking place by default.
 
 ### Examples
