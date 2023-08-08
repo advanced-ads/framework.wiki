@@ -27,3 +27,19 @@ $exists = Arr::exists($array, 'name'); // true
  
 $exists = Arr::exists($array, 'salary'); // false
 ```
+
+***
+
+### `Arr::insert()`
+The `Arr::insert` method adds a given array to an array at a given position/index:
+
+```php
+use AdvancedAds\Framework\Utilities\Arr;
+
+$main_array = [1, 2, 3, 4, 5];
+$new_array = ['a', 'b', 'c'];
+
+ArrayUtils::insert( $main_array, $new_array, 2 );
+
+// Expected Result: [1, 2, 'a', 'b', 'c', 3, 4, 5]
+```
