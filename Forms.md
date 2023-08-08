@@ -3,7 +3,16 @@ This class is designed to facilitate the rendering of form fields in a modular a
 Usage:
 The Form class can be used to create and manage forms in various contexts, such as plugin settings pages or custom admin interfaces. By utilizing this class, developers can centralize the management and rendering of form fields, making it easier to maintain and extend over time.
 
-Example:
+### Types
+1. Checkbox
+2. Color
+3. Position
+4. Radio
+5. Size
+6. Text
+7. Textarea
+
+### Example
 Here's an example of how the Form class might be used to create and render a form with different field types:
 
 ```php
