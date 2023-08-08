@@ -12,18 +12,21 @@ use AdvancedAds\Framework\Form\Form;
 // Create a new Form instance.
 $form = new Form();
 
+$options     = get_options_from_placement();
+$option_name = 'advads[placements][options][page_peel]';
+
 // Add fields to the form.
 $form->add_field(
 	[
 		'id'      => 'placement-page-peel-layout',
 		'type'    => 'radio',
 		'name'    => $option_name . '[layout]',
-		'label'   => __( 'Layout', 'advanced-ads-page-peel' ),
-		'desc'    => __( 'How should the ad show up after it opened?', 'advanced-ads-page-peel' ),
+		'label'   => 'Layout',
+		'desc'    => 'How should the ad show up after it opened?',
 		'value'   => isset( $options['layout'] ) ? $options['layout'] : 'triangle',
 		'options' => [
-			'triangle'  => __( 'Triangle', 'advanced-ads-page-peel' ),
-			'rectangle' => __( 'Rectangle', 'advanced-ads-page-peel' ),
+			'triangle'  => 'Triangle',
+			'rectangle' => 'Rectangle',
 		],
 	]
 );
@@ -33,8 +36,8 @@ $form->add_field(
 		'id'       => 'placement-page-peel-position',
 		'type'     => 'position',
 		'name'     => $option_name . '[position]',
-		'label'    => __( 'Position', 'advanced-ads-page-peel' ),
-		'desc'     => __( 'The position on the screen where the page is showing up.', 'advanced-ads-page-peel' ),
+		'label'    => 'Position',
+		'desc'     => 'The position on the screen where the page is showing up.',
 		'value'    => isset( $options['position'] ) ? $options['position'] : 'topright',
 		'disabled' => [
 			'topcenter',
@@ -54,8 +57,8 @@ $form->add_field(
 			'width'  => $option_name . '[start_width]',
 			'height' => $option_name . '[start_height]',
 		],
-		'label' => __( 'Start size', 'advanced-ads-page-peel' ),
-		'desc'  => __( 'The size of the closed corner.', 'advanced-ads-page-peel' ),
+		'label' => 'Start size',
+		'desc'  => 'The size of the closed corner.',
 		'value' => [
 			'width'  => isset( $options['start_width'] ) ? absint( $options['start_width'] ) : 58,
 			'height' => isset( $options['start_height'] ) ? absint( $options['start_height'] ) : 58,
@@ -71,8 +74,8 @@ $form->add_field(
 			'width'  => $option_name . '[full_width]',
 			'height' => $option_name . '[full_height]',
 		],
-		'label' => __( 'Full size', 'advanced-ads-page-peel' ),
-		'desc'  => __( 'The size of the opened corner. Leave empty or 0 to use the ad size', 'advanced-ads-page-peel' ),
+		'label' => 'Full size',
+		'desc'  => 'The size of the opened corner. Leave empty or 0 to use the ad size',
 		'value' => [
 			'width'  => isset( $options['full_width'] ) ? absint( $options['full_width'] ) : 0,
 			'height' => isset( $options['full_height'] ) ? absint( $options['full_height'] ) : 0,
@@ -85,7 +88,7 @@ $form->add_field(
 		'id'    => 'placement-page-peel-color',
 		'type'  => 'color',
 		'name'  => $option_name . '[peel_color]',
-		'label' => __( 'Page Peel color', 'advanced-ads-page-peel' ),
+		'label' => 'Page Peel color',
 		'value' => isset( $options['peel_color'] ) ? $options['peel_color'] : '#5d5d5d',
 	]
 );
