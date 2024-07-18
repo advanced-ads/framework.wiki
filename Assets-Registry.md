@@ -36,7 +36,7 @@ The `Assets_Registry` class in the `AdvancedAds\Framework` namespace is designed
 
 ## Usage Examples
 
-### Enqueuing a Script
+### Creating an Asset Registry class from extending it
 
 ```php
 class My_Assets extends AdvancedAds\Framework\Assets_Registry {
@@ -62,8 +62,7 @@ class My_Assets extends AdvancedAds\Framework\Assets_Registry {
     }
 }
 
+// Note: this is not needed in our case as we have loader to handle integration.
 $assets = new My_Assets();
 $assets->hooks();
-
-// Enqueue the script
-$assets->enqueue_script('example-script');
+```
