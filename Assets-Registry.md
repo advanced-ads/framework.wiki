@@ -1,0 +1,69 @@
+## Overview
+
+The `Assets_Registry` class in the `AdvancedAds\Framework` namespace is designed to handle the registration and management of stylesheets and scripts required for plugin functionality. This abstract class provides a structured way to enqueue, dequeue, register, deregister, and check the status of scripts and styles in WordPress.
+
+## Methods
+
+### Abstract Methods
+
+- **`get_base_url()`**
+  - **Description**: Returns the base URL for plugin local assets.
+  - **Return Type**: `string`
+
+- **`get_prefix()`**
+  - **Description**: Provides a prefix to ensure unique handles for assets.
+  - **Return Type**: `string`
+
+- **`get_version()`**
+  - **Description**: Retrieves the version for the plugin's local assets.
+  - **Return Type**: `string`
+
+### Public Methods
+
+- **`prefix_it($handle)`**
+  - **Description**: Adds the prefix to the asset handle to make it unique.
+  - **Parameters**:
+    - `$handle` (`string`): Name of the asset.
+  - **Return Type**: `string`
+
+- **`register_styles()`**
+  - **Description**: Register all styles. (To be implemented in subclass)
+  - **Return Type**: `void`
+
+- **`register_scripts()`**
+  - **Description**: Register all scripts. (To be implemented in subclass)
+  - **Return Type**: `void`
+
+## Usage Examples
+
+### Enqueuing a Script
+
+```php
+class My_Assets extends AdvancedAds\Framework\Assets_Registry {
+
+    public function get_base_url(): string {
+        return plugin_dir_url( __FILE__ ) . 'assets/';
+    }
+
+    public function get_prefix(): string {
+        return 'my-plugin';
+    }
+
+    public function get_version(): string {
+        return '1.0.0';
+    }
+
+    public function register_scripts(): void {
+        $this->register_script('example-script', 'js/example.js', ['jquery'], null, true);
+    }
+
+    public function register_styles(): void {
+        $this->register_style('example-style', 'css/example.css', [], null, 'all');
+    }
+}
+
+$assets = new My_Assets();
+$assets->hooks();
+
+// Enqueue the script
+$assets->enqueue_script('example-script');
