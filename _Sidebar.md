@@ -1,5 +1,6 @@
 ### Components
 * [[Forms]]
+* [[Assets Registry]]
 
 ### Interfaces
 * [[WordPress Integration]]
