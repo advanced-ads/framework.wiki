@@ -66,3 +66,27 @@ class My_Assets extends AdvancedAds\Framework\Assets_Registry {
 $assets = new My_Assets();
 $assets->hooks();
 ```
+
+### Method Usage
+
+```php
+// Enqueueing an asset
+$assets->enqueue_script('example-script'); 
+$assets->enqueue_style('example-style');
+
+// Dequeuing an asset
+$assets->dequeue_script('example-script');
+$assets->dequeue_style('example-style');
+
+// Deregistering an asset
+$assets->deregister_script('example-script');
+$assets->deregister_style('example-style');
+
+// Checking if an asset is Enqueued
+$is_enqueued = $assets->is_script('example-script', 'enqueued');
+$is_enqueued = $assets->is_style('example-style', 'enqueued');
+
+// Add inline data
+$assets->inline_script('example-script', 'console.log("Inline script added!");');
+$assets->inline_style('example-style', 'body { background-color: #f0f0f0; }');
+```
